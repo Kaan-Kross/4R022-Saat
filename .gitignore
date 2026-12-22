@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build sistemi (Build/ klasoru KAYNAKTIR; ciktilar asagidaki klasorlere gider)
+.build/
+dist/
+.venv-build/
+*.spec.bak
+
+# Calisma verisi / IDE / sistem
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
