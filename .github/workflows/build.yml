@@ -1,0 +1,57 @@
+name: Build & Release
+# El ile (Actions sekmesi -> Run workflow) yalniz derler; "v*" etiketi (ornek: v3.0.0V) derler + GitHub Release olusturur.
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, ubuntu-latest, macos-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Linux Qt kutuphaneleri
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libxkbcommon0 libdbus-1-3 libfontconfig1 libgl1 libxcb-cursor0
+      # build.py: sanal ortam + bagimliliklar + testler + PyInstaller (TEK exe) + paketlenmis exe'de selftest + ZIP + SHA-256
+      - name: Derle (testler + paket dogrulamasi)
+        run: python Build/build.py --ci --headless --full-tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            dist/release/*.zip
+            dist/release/SHA256SUMS-*.txt
+            dist/release/4R022_Saat.exe
+            dist/release/4R022_Saat
+          # .app klasoru yuklenmez (macOS icin ZIP yeterlidir)
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-logs-${{ matrix.os }}
+          path: .build/logs/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write          # Release olusturmak icin
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts, pattern: release-* }
+      - name: GitHub Release olustur
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          shopt -s globstar nullglob
+          files=(artifacts/**/*.zip artifacts/**/SHA256SUMS-*.txt artifacts/release-windows-latest/4R022_Saat.exe)
+          gh release create "$TAG" "${files[@]}" --repo "$REPO" --title "4R022 SAAT $TAG" --generate-notes --prerelease
