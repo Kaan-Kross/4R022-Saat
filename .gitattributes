@@ -1,0 +1,17 @@
+# Satir sonlari: Windows'ta bile .bat dosyalari CRLF, kabuk betikleri LF kalmali (aksi halde cmd/bash bozulur)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
+*.md  text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.spec text eol=lf
+
+# Ikili dosyalar
+*.png binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.svg text eol=lf
