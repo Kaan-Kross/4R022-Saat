@@ -1,271 +1,431 @@
-# Değişiklik Günlüğü (Changelog)
+# 4R022 Saat — Changelog
 
-4R022 SAAT projesindeki tüm önemli değişiklikler bu dosyada listelenir.
+All notable changes to **4R022 Saat** are documented in this file.
 
 ---
 
-## [2.0V] — Büyük Güncelleme
+# 🇹🇷 Türkçe
 
-Bu sürüm, uygulamayı sıfırdan gözden geçirip birçok yeni özellik, mimari
-iyileştirme ve kullanıcı deneyimi düzeltmesi getiren kapsamlı bir
-güncellemedir.
+## [3.0.0V] — Alpha
+
+### Genel Bakış
+
+**3.0.0V**, 4R022 Saat için kapsamlı bir yeniden yapılandırma ve büyük sürüm geçişidir. Arayüz, mimari, zaman yönetimi, veri bütünlüğü, build sistemi ve dağıtım süreçleri yenilenmiştir.
+
+Uygulama Tkinter altyapısından PySide6'ya taşınmış ve modüler **Core + UI** mimarisi benimsenmiştir.
 
 ### ✨ Yeni Özellikler
 
-- **Takvim sayfası eklendi** — Yıllarca/aylarca sınırsız gezinme
-  (« önceki yıl, ‹ önceki ay, › sonraki ay, » sonraki yıl, "Bugün"
-  kısayolu), herhangi bir güne (geçmiş veya gelecek) tıklayarak saatli
-  etkinlik ekleme, etkinlik başına hatırlatma açma/kapama, "Yaklaşan
-  Etkinlikler" listesi ve gün üzerinde etkinlik göstergesi (nokta).
-- **Arka planda çalışma / sistem tepsisi desteği** — Pencere
-  kapatıldığında uygulama sistem tepsisinde çalışmaya devam edebilir
-  (pystray ile). Tepsi menüsünden "Göster" / "Çıkış" seçenekleri;
-  tepsi simgesinin ipucu (tooltip) yazısında **3 favori şehrin canlı
-  saatleri** periyodik olarak güncellenir.
-- **İşletim sistemi bildirimleri** — Alarmlar, takvim etkinlikleri ve
-  zamanlayıcı bitişleri için Windows / Linux / macOS üzerinde yerel
-  bildirimler gönderilir (plyer ile), Ayarlar'dan açılıp kapatılabilir.
-- **Kalıcı depolama yapısı yeniden düzenlendi** —
-  `~/.4r022_saat/json/config.json` (ayarlar, favoriler, alarmlar,
-  etkinlikler) ve `~/.4r022_saat/logs/uygulama.log` (dönen/rotating
-  log dosyası) olarak ayrıldı; Ayarlar sayfasından ilgili klasörler
-  tek tıkla açılabilir.
-- **Hakkımızda / Marka bilgisi** — Ayarlar sayfasına marka (4R022),
-  kurucu (Kaan Kross), sürüm ve platform bilgisini gösteren bir kart
-  eklendi; altına bir **Teşekkürler** notu eklendi.
-- **Uygulama simgesi (logo) tüm platformlarda entegre edildi** —
-  Pencere simgesi, görev çubuğu simgesi, splash ekranı ve sistem
-  tepsisi simgesi artık resmi 4R022 logosunu kullanıyor.
-- **Windows `.exe` paketleme desteği** — PyInstaller `.spec` dosyası,
-  yerel derleme betikleri (`build.bat` / `build.sh`) ve GitHub
-  Actions ile otomatik Windows `.exe` derleme iş akışı eklendi.
+#### Arayüz ve Kullanıcı Deneyimi
+- PySide6 tabanlı tamamen yenilenmiş kullanıcı arayüzü.
+- Kenar çubuğu tabanlı navigasyon sistemi.
+- Özelleştirilebilir Ana Sayfa.
+- 6 farklı tema desteği.
+- Özel arka plan görseli desteği.
+- Yapılandırılabilir animasyon ve performans seviyeleri.
+- Gerçek ülke bayrakları.
+- Çok dilli şehir ve ülke arama sistemi.
+- Anında dil değiştirme desteği.
 
-### 🎨 Arayüz ve Marka Değişiklikleri
+#### Dil Desteği
+- Türkçe (TR)
+- İngilizce (EN)
+- Rusça (RU)
+- Almanca (DE)
+- Japonca (JA)
 
-- Uygulama adı **"4R022 Clock" → "4R022 SAAT"** olarak güncellendi
-  (pencere başlığı, kenar çubuğu, splash ekranı, tüm marka metinleri).
-- Tüm Türkçe arayüz metinleri, doğru Türkçe karakterlerle (ç, ğ, ı,
-  ö, ş, ü) yeniden yazılarak daha profesyonel hale getirildi.
-- Alarm gün seçimi yeniden tasarlandı: kısaltılmış harfler yerine artık
-  **dikey sıralı, tam gün adlarıyla** ("Pazartesi", "Salı", ...)
-  profesyonel seçim butonları kullanılıyor.
-- Listelerdeki **görünür (beyaz) kaydırma çubukları kaldırıldı**; tüm
-  sayfalarda kaydırma yalnızca fare tekerleğiyle, sayfa üzerine
-  gelindiğinde otomatik etkinleşen temiz bir yöntemle yapılıyor.
-- Kronometre çalışırken artık belirgin bir **animasyon** var: büyüyüp
-  küçülen bir "kayıt" noktası, genişleyip daralan bir çubuk ve
-  rakamlarda yumuşak bir renk nabzı.
+#### Alarm Sistemi
+- Kalıcı alarm erteleme sistemi.
+- Kaçırılan alarm bildirimleri.
+- "Bugün için kapat" seçeneğini geri alma.
+- Alarm sıralama sistemi.
 
-### 🐛 Düzeltilen Hatalar
+#### Zamanlayıcı ve Kronometre
+- Eşzamanlı birden fazla zamanlayıcı.
+- Zamanlayıcı profilleri.
+- Otomatik tekrar özelliği.
+- Kronometre tur geçmişi.
+- En hızlı ve en yavaş tur analizi.
 
-- **Kenar çubuğu (sidebar) ışık göstergesi** artık her zaman görünür
-  ve doğru sekmeyle piksel hassasiyetinde hizalı. Kök neden: gösterge
-  canvas'ı, gezinme çerçevesinin (nav_frame) *arkasında* kalıp
-  tamamen gizleniyordu; ayrıca konum hesaplaması sabit bir sayı
-  yerine gerçek satır konumlarından dinamik olarak hesaplanacak
-  şekilde düzeltildi. Hızlı sekme geçişlerinde oluşan animasyon
-  çakışması/kayması da (önceki animasyonun iptal edilmemesi) giderildi.
-- **Etkinlik ve alarm ekleme pencereleri** artık hiçbir zaman ekran
-  dışına taşmıyor; içerik pencereden büyükse otomatik olarak ekrana
-  sığdırılıyor (küçük ekranlarda dahi test edildi) ve her modal
-  pencere **Esc tuşuyla** her zaman kapatılabiliyor.
-- Kronometre göstergesinin canvas sınırlarını aşıp rakamların
-  kesilmesine neden olan görüntüleme hatası giderildi.
-- Bildirimlerde kaynak uygulama adının "Python" görünmesi sorunu
-  için başlıklara otomatik "4R022 SAAT" markası eklendi; Windows'ta
-  uygulamanın kendi kimliğiyle (AppUserModelID) tanınması sağlandı.
+#### Takvim
+- Aylık, haftalık ve günlük takvim görünümleri.
+- Kategori bazlı etkinlik yönetimi.
+- Etkinlik arama sistemi.
+- Etkinlik geri sayımı.
+- Tamamlanan etkinliklerin takibi.
+- Önceden hatırlatma sistemi.
 
-### ⚙️ Performans ve Alt Yapı
+#### Sistem Özellikleri
+- İnternet bağlantısı gerektirmeyen gün doğumu ve gün batımı hesaplamaları.
+- Tam ekran saat modu.
+- Yedekleme ve geri yükleme sistemi.
+- Tanılama (Diagnostics) paneli.
+- Tek örnek (Single Instance) koruması.
 
-- Ana saat güncelleme döngüsü 200 ms'den 500 ms'ye çıkarılarak CPU
-  kullanımı azaltıldı; kronometrenin hızlı (41 ms) güncelleme döngüsü
-  yalnızca o sayfa görüntülenirken ve çalışırken aktif.
-- Log sistemi eklendi (`logging` modülü, dönen dosya boyutu sınırlı).
-- Eski (v1) yapılandırma dosyası konumundan otomatik veri taşıma
-  (migration) desteği eklendi.
-- Kod tabanı; Windows, Linux ve macOS üzerinde ek bir kütüphane
-  gerekmeden (yalnızca standart kütüphane ile) sorunsuz çalışacak
-  şekilde gözden geçirildi. İsteğe bağlı `pystray`, `pillow`, `plyer`
-  kütüphaneleri yoksa ilgili özellikler (tepsi/bildirim) sessizce
-  devre dışı kalır, uygulama çökmez.
+### 🚀 İyileştirmeler
 
----
+#### Core Mimarisi
+- Uygulama mimarisi tamamen yeniden yapılandırıldı.
+- Tkinter altyapısından PySide6'ya geçildi.
+- Tek dosyalı yapıdan modüler Core + UI mimarisine geçildi.
+- Sistem bileşenleri daha sürdürülebilir ve genişletilebilir hale getirildi.
 
-## [1.0] — İlk Sürüm
+#### Alarm ve Zaman Yönetimi
+- Alarm tetikleme mekanizması UI bağımlılığından ayrıldı.
+- Zamanlayıcı hesaplamaları `monotonic` ve duvar saati tabanlı yöntemlerle yeniden düzenlendi.
+- Sistem uyku durumu ve saat değişikliklerine karşı davranışlar iyileştirildi.
 
-4R022 SAAT'in ilk halka açık sürümü. Temel saat uygulaması
-özelliklerinin tamamını tek bir Python dosyasında, harici bağımlılık
-gerektirmeden sunar.
+#### Veri Bütünlüğü
+- Veri yönetimi yeniden yapılandırıldı.
+- Dosya bazlı atomik yazma sistemi uygulandı.
+- Otomatik `.bak` yedekleme mekanizması eklendi.
+- Bozuk veri dosyaları için karantina mekanizması oluşturuldu.
+- Eski sürüm verilerinin aktarımı kayıt bazlı doğrulamayla güvenli hale getirildi.
 
-### Özellikler
+### 🛠️ Düzeltilen Hatalar
 
-- **Ana Sayfa** — Büyük, canlı güncellenen yerel saat ve tarih
-  gösterimi; favori şehirlerin küçük kartlar halinde anlık saatleri.
-- **Bölgesel Saat** — 50'den fazla ülke/şehir için UTC ofset tabanlı
-  saat gösterimi, arama kutusu, favorilere ekleme/kaldırma.
-- **Kronometre** — Başlat/durdur/sıfırla, salise hassasiyetinde
-  gösterim, tur (lap) kaydı ve listesi.
-- **Zamanlayıcı / Geri Sayım** — Saat/dakika/saniye ayarlanabilir
-  giriş, dairesel ilerleme göstergesi (progress ring), süre dolunca
-  sesli ve görsel uyarı penceresi.
-- **Alarm Sistemi** — Birden fazla alarm, haftanın günlerine göre
-  tekrar, etiketleme, erteleme (snooze), aç/kapa anahtarı.
-- **Ayarlar** — Türkçe / İngilizce dil seçimi, tüm arayüzün anında
-  güncellenmesi.
-- **Görsel Kimlik** — Siyah/bordo renk teması, özel çizilmiş yuvarlak
-  köşeli butonlar (hover ve basınç animasyonlu), kenar çubuğunda
-  kayan seçim göstergesi, sayfa geçişlerinde kayma animasyonu.
-- **Giriş/Çıkış Animasyonları** — "4R022" markalı splash ekranı
-  (fade-in/fade-out), pencere kapatılırken yumuşak kaybolma efekti.
+#### Alarm ve Zamanlayıcı
+- **Alarm atlama sorunu:** UI yoğunluğu nedeniyle alarmın tetiklenmemesi giderildi. Alarm mekanizması artık UI'dan bağımsız bir worker üzerinde çalışıyor.
+- Saniye bazlı eksiltmeden kaynaklanan zamanlayıcı sapmaları giderildi.
+- Alarm penceresindeki etiket ve renk tutarsızlıkları giderildi.
+- Görev çubuğu görsel artefaktlarına neden olabilecek pencere yapılandırmaları kaldırıldı.
+- Uygulama yeniden başlatıldığında alarm erteleme verilerinin kaybolması sorunu giderildi.
+- `os._exit` kaldırılarak temiz kapanış mekanizmasına geçildi.
 
----
+#### Build ve Paketleme
+- Self-test'in konsol tabanlı uygulama davranışına bağımlılığı giderildi.
+- `tzdata` bağımlılığı paketleme sürecine açıkça dahil edildi.
+- Pillow olmadan macOS PNG ikon derleme hatası giderildi.
+- macOS için otomatik `.icns` üretimi ve `.app` paketleme desteği eklendi.
+- PEP 668 uyumluluğu için izole sanal ortam kullanıldı.
+- Linux üzerinde eksik `libxcb-cursor0` için build uyarısı eklendi.
+- Windows executable dosyasına sürüm, şirket ve telif bilgileri eklendi.
+- Gereksiz Qt çeviri dosyalarının pakete dahil edilmesi önlendi.
+- Sembolik bağlantıların paketleme sırasında iki kez sayılması sorunu giderildi.
 
-## Sürüm Numaralandırma Notu
+#### Test Süreçleri
+- Self-test kapsamı 10 ayrıntılı kontrole genişletildi.
+- `--version` parametresi eklendi.
+- CI ve build iş akışları `build.py` altında birleştirildi.
+- Build doğrulama süreçleri iyileştirildi.
 
-4R022 SAAT, marka içi sürümleme biçimi olarak `SürümNumarası` + `V`
-gösterimini kullanır (ör. `2.0V`). Bu, "V" harfinin 4R022 marka
-kimliğinin bir parçası olduğunu ve sürümün kararlı (stable) bir
-sürüm olduğunu ifade eder.
+### ⚙️ Build Sistemi
 
-<br>
+#### Otomatik Derleme
+- `Build/build.bat` üzerinden tek tıkla otomatik derleme.
+- Python'un otomatik tespiti.
+- İzole `.venv-build` ortamının oluşturulması.
+- Build bağımlılıklarının otomatik kurulumu.
+- Çeviri dosyalarının otomatik oluşturulması.
+- Asset doğrulaması.
+- Otomatik test çalıştırma.
+- PyInstaller ile uygulama paketleme.
+- Paketlenmiş uygulama üzerinde otomatik self-test.
+- ZIP arşivi ve SHA-256 checksum üretimi.
 
----
+#### Build Arayüzü
+- 4R022 temalı terminal arayüzü.
+- Adım bazlı ilerleme göstergesi (`[n/10]`).
+- Canlı spinner ve son günlük satırı.
+- İşlem sürelerinin gösterimi.
+- Build özeti.
+- Hata durumunda günlük kayıtları ve çözüm önerileri.
+- Unicode ve Türkçe karakter desteği (`chcp 65001`).
+- `--ci` ve `--plain` modları.
 
-<br>
+#### Build Profilleri ve Parametreler
+- Hızlı test profili (~20 saniye).
+- Tam test profili (~40 saniye).
+- `--full-tests`
+- `--skip-tests`
+- `--clean`
+- `--open`
+- `--headless`
+- `--ci`
+- `--plain`
 
-<div align="center">
+### 📦 Dağıtım ve Paketleme
+- Varsayılan olarak tek dosyalı executable üretimi.
+- Windows için `4R022_Saat.exe` üretimi.
+- İsteğe bağlı klasör tabanlı paketleme (`--onedir`).
+- macOS `.app` paketleme desteği.
+- ZIP ve SHA-256 checksum dosyaları `dist/release/` altında oluşturulur.
+- Çıktı dizini `--out DIRECTORY` parametresiyle özelleştirilebilir.
+- Paket doğrulaması konsol executable'ına bağımlı olmaktan çıkarıldı.
+- Self-test sonuçları `--selftest-out FILE` parametresiyle dosyaya yazılır.
+- PyInstaller ≥ 6.9 için `PYINSTALLER_RESET_ENVIRONMENT` desteği eklendi.
 
-# 🇬🇧 English Version
+### 🗂️ Depo ve Geliştirme
+- `Build/` kaynak klasörü ile `build/` çıktı klasörü arasındaki isim çakışması giderildi.
+- Geçici build dosyaları için `.build/` dizini kullanılmaya başlandı.
+- ZIP ve checksum çıktıları uygulama kaynaklarından ayrıldı.
+- Build giriş noktası `Build/build.bat` olarak standartlaştırıldı.
+- `requirements-build.txt`, `Build/` dizinine taşındı.
+- `LICENSE`, `LICENSE.md` olarak yeniden adlandırıldı.
+- `docs/` klasörü kaldırılarak build dokümantasyonu README'ye taşındı.
 
-</div>
+#### GitHub Repository İyileştirmeleri
+- `.gitattributes` eklendi.
+- `.editorconfig` eklendi.
+- Dependabot entegrasyonu eklendi.
+- `SECURITY.md` eklendi.
+- `CONTRIBUTING.md` eklendi.
+- `CODE_OF_CONDUCT.md` eklendi.
+- Pull Request şablonu oluşturuldu.
+- Bug Report ve Feature Request issue şablonları eklendi.
 
-# Changelog
+#### CI/CD
+- 3 işletim sistemi üzerinde CI desteği.
+- Python 3.11 ve Python 3.12 test matrisleri.
+- Salt okunur CI izinleri.
+- Git etiketi üzerinden otomatik GitHub Release oluşturma.
+- Release paketlerine executable, ZIP ve SHA-256 dosyalarının eklenmesi.
 
-All notable changes to the 4R022 SAAT project are listed in this file.
+### 📈 Performans
+- Test altyapısı optimize edildi.
+- Kapatılan pencerelerin gerçekten yok edilmesi sağlandı.
+- Stil güncellemelerinden kaynaklanan gereksiz widget işlemleri azaltıldı.
+- 130 testin tek süreçte yaklaşık 33 saniyede çalışması sağlandı.
+- Takvim etkinlik tarihi ayrıştırması önbelleğe alındı.
+- 3000 etkinlik içeren ay görünümünün işlem süresi yaklaşık 0,51 saniyeden 0,04 saniyeye düşürüldü.
 
----
+### 🔍 Kalite Güvencesi
+- Windows Qt `offscreen` yazı tipi veritabanı sınırlaması ele alındı.
+- İlgili testler offscreen ortamında atlanırken gerçek platformda zorunlu tutuldu.
+- Linux üzerinde boş `FONTCONFIG_FILE` kullanılarak sınırlama simüle edildi.
+- Build testlerinde `-x` yerine `--maxfail=10` kullanıldı.
+- Başarısız testlerin adları hata bildirimlerinde listelenmeye başlandı.
+- Windows'a özgü `ctypes` çağrılarına açık imzalar eklendi.
+- Test paketindeki sandbox yolu kaldırıldı.
+- Lisans bütünlüğü SHA-256 özeti üzerinden denetlenmeye başlandı.
 
-## [2.0V] — Major Update
+### ❌ Kaldırılanlar
+- Teşekkür bölümü kaldırıldı (şartname md. 13).
+- `pystray` bağımlılığı kaldırıldı.
+- `pillow` bağımlılığı kaldırıldı.
+- `plyer` bağımlılığı kaldırıldı.
+- Ayrı konsol executable üretimi kaldırıldı.
+- Kök dizindeki `BUILD.bat` kaldırıldı.
+- Eski `docs/` dizini kaldırıldı.
 
-This release is a comprehensive overhaul of the application, bringing
-numerous new features, architectural improvements, and user
-experience fixes.
-
-### ✨ New Features
-
-- **Calendar page added** — Unlimited navigation across years/months
-  (« previous year, ‹ previous month, › next month, » next year, plus
-  a "Today" shortcut), adding timed events to any day (past or
-  future) by clicking on it, per-event reminder on/off, an "Upcoming
-  Events" list, and an event indicator dot on days with events.
-- **Background running / system tray support** — The app can keep
-  running in the system tray when the window is closed (via pystray).
-  Tray menu offers "Show" / "Exit"; the tray icon's tooltip text
-  periodically refreshes to show the **live times of your 3 favorite
-  cities**.
-- **OS-level notifications** — Native Windows / Linux / macOS
-  notifications for alarms, calendar events, and timer completions
-  (via plyer), toggleable from Settings.
-- **Reorganized persistent storage** — Split into
-  `~/.4r022_saat/json/config.json` (settings, favorites, alarms,
-  events) and `~/.4r022_saat/logs/uygulama.log` (rotating log file);
-  both folders can be opened with one click from the Settings page.
-- **About / Brand info** — A card on the Settings page showing the
-  brand (4R022), founder (Kaan Kross), version, and platform, plus a
-  **Thank You** note underneath.
-- **App icon integrated across the entire app** — The window icon,
-  taskbar icon, splash screen, and system tray icon all now use the
-  official 4R022 logo.
-- **Windows `.exe` packaging support** — A PyInstaller `.spec` file,
-  local build scripts (`build.bat` / `build.sh`), and a GitHub Actions
-  workflow that automatically builds a genuine Windows `.exe`.
-
-### 🎨 UI & Branding Changes
-
-- App name changed from **"4R022 Clock" → "4R022 SAAT"** (window
-  title, sidebar, splash screen, all branding text).
-- All Turkish UI text was rewritten using correct Turkish characters
-  (ç, ğ, ı, ö, ş, ü) for a more professional feel.
-- Alarm day selection redesigned: instead of abbreviated letters, it
-  now uses **vertically listed, full day names** ("Pazartesi",
-  "Salı", ...) with professional toggle buttons.
-- **Visible (white) scrollbars removed** from all lists; scrolling is
-  now done exclusively via the mouse wheel, auto-enabled when hovering
-  over a scrollable area.
-- The stopwatch now has a clearly visible **running animation**: a
-  growing/shrinking "recording" dot, an expanding/contracting bar, and
-  a soft color pulse on the digits.
-
-### 🐛 Bug Fixes
-
-- **Sidebar selection indicator** is now always visible and pixel-
-  accurately aligned with the active tab. Root cause: the indicator
-  canvas was being drawn *behind* the navigation frame and completely
-  hidden; its position is now computed dynamically from actual row
-  geometry instead of a hardcoded formula. Also fixed an animation
-  race condition (previous animation not being cancelled) that caused
-  visible jitter during rapid tab switching.
-- **Event and alarm dialogs** no longer overflow off-screen; content
-  taller than the screen is automatically clamped to fit (tested even
-  on small screens), and every modal dialog can now always be closed
-  with the **Escape key**.
-- Fixed a rendering bug where the stopwatch digits could be clipped by
-  canvas boundaries.
-- Fixed notifications showing the source app as "Python" by always
-  prefixing notification titles with "4R022 SAAT"; also sets a proper
-  Windows AppUserModelID so the app is recognized under its own
-  identity.
-
-### ⚙️ Performance & Infrastructure
-
-- Main clock update loop interval increased from 200ms to 500ms to
-  reduce CPU usage; the stopwatch's fast (41ms) update loop is only
-  active while that page is visible and running.
-- Added a logging system (`logging` module, size-limited rotating
-  file).
-- Added automatic data migration from the old (v1) config file
-  location.
-- Codebase reviewed to run reliably on Windows, Linux, and macOS
-  without requiring any extra libraries (standard library only). If
-  the optional `pystray`, `pillow`, or `plyer` libraries are missing,
-  the related features (tray/notifications) are silently disabled
-  instead of crashing the app.
+### 🔄 Veri Aktarımı
+- 2.7.0V sürümüne ait veriler ilk açılışta otomatik olarak yedeklenir.
+- Eski veriler kayıt bazlı doğrulama yöntemiyle yeni veri yapısına aktarılır.
+- Eski sürüm veri dosyaları aktarım sırasında değiştirilmez.
 
 ---
 
-## [1.0] — Initial Release
+# 🇬🇧 English
 
-The first public release of 4R022 SAAT. Delivers a complete set of
-core clock app features in a single Python file with no external
-dependencies.
+## [3.0.0V] — Alpha
 
-### Features
+### Overview
 
-- **Home** — Large, live-updating local time and date display;
-  favorite cities shown as small live-updating cards.
-- **World Clock** — Fixed UTC-offset-based time display for 50+
-  countries/cities, a search box, and add/remove favorites.
-- **Stopwatch** — Start/stop/reset, centisecond-precision display,
-  lap recording and list.
-- **Timer / Countdown** — Adjustable hours/minutes/seconds input, a
-  circular progress ring, and a sound + visual alert window when time
-  runs out.
-- **Alarm System** — Multiple alarms, repeat by day of week,
-  labeling, snooze, enable/disable toggle.
-- **Settings** — Turkish / English language selection with instant
-  UI-wide updates.
-- **Visual Identity** — Black/maroon color theme, custom-drawn
-  rounded buttons with hover and press animations, a sliding
-  selection indicator in the sidebar, slide transitions between
-  pages.
-- **Entry/Exit Animations** — A branded "4R022" splash screen
-  (fade-in/fade-out), a smooth fade-out effect when closing the
-  window.
+**3.0.0V** represents a major architectural overhaul and version transition for 4R022 Saat. The user interface, architecture, time management, data integrity, build system, and distribution workflow have been redesigned.
+
+The application has migrated from Tkinter to PySide6 and adopted a modular **Core + UI** architecture.
+
+### ✨ Added
+
+#### User Interface & Experience
+- Completely redesigned PySide6-based user interface.
+- Sidebar-based navigation system.
+- Customizable Home Page.
+- Support for 6 different themes.
+- Custom background image support.
+- Configurable animation and performance levels.
+- Real country flags.
+- Multilingual city and country search system.
+- Instant language switching.
+
+#### Localization
+- Turkish (TR)
+- English (EN)
+- Russian (RU)
+- German (DE)
+- Japanese (JA)
+
+#### Alarm System
+- Persistent alarm snoozing.
+- Missed alarm notifications.
+- Undo functionality for the "Disable for Today" option.
+- Alarm sorting system.
+
+#### Timer & Stopwatch
+- Multiple simultaneous timers.
+- Timer profiles.
+- Automatic repeat functionality.
+- Stopwatch lap history.
+- Fastest and slowest lap analysis.
+
+#### Calendar
+- Monthly, weekly, and daily calendar views.
+- Category-based event management.
+- Event search functionality.
+- Event countdowns.
+- Completed event tracking.
+- Advance reminders.
+
+#### System Features
+- Offline sunrise and sunset calculations.
+- Full-screen clock mode.
+- Backup and restore system.
+- Diagnostics panel.
+- Single-instance protection.
+
+### 🚀 Improvements
+
+#### Core Architecture
+- Completely restructured application architecture.
+- Migrated from Tkinter to PySide6.
+- Transitioned from a monolithic structure to a modular Core + UI architecture.
+- Improved maintainability and extensibility of system components.
+
+#### Alarm & Time Management
+- Decoupled alarm triggering from UI dependencies.
+- Reworked timer calculations using `monotonic` and wall-clock time.
+- Improved behavior during system sleep and clock changes.
+
+#### Data Integrity
+- Restructured data management.
+- Implemented file-based atomic write operations.
+- Added automatic `.bak` backup mechanisms.
+- Introduced quarantine handling for corrupted data files.
+- Improved legacy data migration through record-level validation.
+
+### 🛠️ Fixed
+
+#### Alarm & Timer
+- **Missed alarm issue:** Fixed alarms failing to trigger when the UI was busy. The alarm mechanism now runs in a UI-independent worker.
+- Fixed timer drift caused by second-by-second decrement calculations.
+- Resolved label and color inconsistencies in alarm windows.
+- Removed window configurations potentially responsible for taskbar visual artifacts.
+- Fixed alarm snooze data loss after application restarts.
+- Removed `os._exit` in favor of a clean shutdown mechanism.
+
+#### Build & Packaging
+- Fixed self-test execution relying on console-based application behavior.
+- Explicitly included the `tzdata` dependency in the packaging process.
+- Fixed macOS build failures caused by PNG icons without Pillow.
+- Added automatic `.icns` generation and `.app` packaging support for macOS.
+- Implemented isolated virtual environments for PEP 668 compliance.
+- Added build-time warnings for missing `libxcb-cursor0` on Linux.
+- Embedded version, company, and copyright information into Windows executables.
+- Prevented unnecessary Qt translation files from being included in packages.
+- Fixed duplicate counting of symbolic links during packaging.
+
+#### Testing
+- Expanded self-test coverage to 10 detailed checks.
+- Added the `--version` parameter.
+- Consolidated CI and build workflows under `build.py`.
+- Improved build validation procedures.
+
+### ⚙️ Build System
+
+#### Automated Build
+- One-click automated build through `Build/build.bat`.
+- Automatic Python detection.
+- Automatic creation of the isolated `.venv-build` environment.
+- Automatic installation of build dependencies.
+- Automatic generation of translation files.
+- Asset validation.
+- Automated test execution.
+- Application packaging with PyInstaller.
+- Automated self-testing of the packaged application.
+- ZIP archive and SHA-256 checksum generation.
+
+#### Build Interface
+- 4R022-themed terminal interface.
+- Step-based progress indicator (`[n/10]`).
+- Live spinner and latest log output.
+- Execution time tracking.
+- Build summary.
+- Error logs and troubleshooting suggestions.
+- Unicode and Turkish character support (`chcp 65001`).
+- `--ci` and `--plain` modes.
+
+#### Build Profiles & Options
+- Fast test profile (~20 seconds).
+- Full test profile (~40 seconds).
+- `--full-tests`
+- `--skip-tests`
+- `--clean`
+- `--open`
+- `--headless`
+- `--ci`
+- `--plain`
+
+### 📦 Distribution & Packaging
+- Default packaging configured to generate a single-file executable.
+- Windows executable generation: `4R022_Saat.exe`.
+- Optional directory-based packaging (`--onedir`).
+- macOS `.app` packaging support.
+- ZIP archives and SHA-256 checksum files generated under `dist/release/`.
+- Output directory can be customized using `--out DIRECTORY`.
+- Package validation no longer depends on a console executable.
+- Self-test results are written to a file using `--selftest-out FILE`.
+- Added `PYINSTALLER_RESET_ENVIRONMENT` support for PyInstaller ≥ 6.9.
+
+### 🗂️ Repository & Development
+- Resolved the naming conflict between the `Build/` source directory and the `build/` output directory.
+- Introduced `.build/` for temporary build files.
+- Separated ZIP and checksum outputs from application sources.
+- Standardized the build entry point as `Build/build.bat`.
+- Moved `requirements-build.txt` into the `Build/` directory.
+- Renamed `LICENSE` to `LICENSE.md`.
+- Removed the `docs/` directory and moved build documentation to the README.
+
+#### GitHub Repository Improvements
+- Added `.gitattributes`.
+- Added `.editorconfig`.
+- Integrated Dependabot.
+- Added `SECURITY.md`.
+- Added `CONTRIBUTING.md`.
+- Added `CODE_OF_CONDUCT.md`.
+- Added a Pull Request template.
+- Added Bug Report and Feature Request issue templates.
+
+#### CI/CD
+- CI support across 3 operating systems.
+- Python 3.11 and Python 3.12 test matrices.
+- Read-only CI permissions.
+- Automated GitHub Releases triggered by Git tags.
+- Release assets include executables, ZIP archives, and SHA-256 checksum files.
+
+### 📈 Performance
+- Optimized the testing infrastructure.
+- Ensured closed windows are properly destroyed.
+- Reduced unnecessary widget processing caused by application-wide style updates.
+- Enabled all 130 tests to run in a single process in approximately 33 seconds.
+- Cached calendar event date parsing.
+- Reduced monthly calendar rendering time with 3,000 events from approximately 0.51 seconds to 0.04 seconds.
+
+### 🔍 Quality Assurance
+- Addressed Qt `offscreen` font database limitations on Windows.
+- Tests affected by the limitation are skipped in offscreen environments while remaining mandatory on actual platforms.
+- Simulated font database limitations on Linux using an empty `FONTCONFIG_FILE`.
+- Replaced `-x` with `--maxfail=10` in build tests.
+- Failure notifications now list the names of failed tests.
+- Added explicit signatures to Windows-specific `ctypes` calls.
+- Removed sandbox paths from the test suite.
+- License integrity is verified using a SHA-256 digest.
+
+### ❌ Removed
+- Removed the acknowledgments section (Specification Section 13).
+- Removed the `pystray` dependency.
+- Removed the `pillow` dependency.
+- Removed the `plyer` dependency.
+- Removed separate console executable generation.
+- Removed the root-level `BUILD.bat`.
+- Removed the legacy `docs/` directory.
+
+### 🔄 Migration
+- Data from version 2.7.0V is automatically backed up on first launch.
+- Legacy data is migrated using record-level validation.
+- Original legacy data files remain unchanged during migration.
 
 ---
 
-## Version Numbering Note
-
-4R022 SAAT uses `VersionNumber` + `V` as its in-house versioning
-format (e.g. `2.0V`). The "V" is part of the 4R022 brand identity and
-signals that the release is a stable version.
+**Release Status:** Alpha  
+**Version:** 3.0.0V  
+**Project:** 4R022 Saat
