@@ -1,0 +1,12 @@
+# 4R022 SAAT 3.0.0V - bagimliliklar (her biri icin gerekce)
+#
+# PySide6-Essentials : Arayuz (Qt6). LGPL -> kapali kaynak/ozel mulkiyet lisansiyla
+#                      uyumlu (PyQt6 GPL oldugu icin SECILMEDI). Qt animasyon
+#                      motoru, DPI olcekleme, sistem tepsisi ve bildirim destegini
+#                      icerir; 2.7.0V'deki pystray + plyer + pillow bagimliliklarinin
+#                      HEPSININ yerini alir (3 paket -> 1 paket).
+# tzdata             : Windows'ta IANA saat dilimi veritabani yoktur; DST dogrulugu icin.
+#
+# Gelistirme/test: pytest
+PySide6-Essentials>=6.7
+tzdata>=2024.1
